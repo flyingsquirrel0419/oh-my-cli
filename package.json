@@ -1,0 +1,18 @@
+{
+  "name": "oh-my-cli",
+  "version": "0.1.0",
+  "description": "A compact coding TUI with multi-provider auth and usage tracking.",
+  "type": "module",
+  "bin": {
+    "oh-my-cli": "bin/oh-my-cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "smoke": "node bin/oh-my-cli.js --help && node bin/oh-my-cli.js providers --json && node bin/oh-my-cli.js skills --json && node bin/oh-my-cli.js config get --json && node bin/oh-my-cli.js context --json && node bin/oh-my-cli.js usage --json && node bin/oh-my-cli.js sessions list --json && OH_MY_CLI_STATE_DIR=/tmp/oh-my-cli-smoke-state node bin/oh-my-cli.js run --json -- /bin/echo smoke",
+    "pack:release": "sh scripts/package-release.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

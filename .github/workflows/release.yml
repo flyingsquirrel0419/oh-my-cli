@@ -1,0 +1,29 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm test
+      - run: npm run smoke
+      - run: npm run pack:release
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/oh-my-cli-*.tar.gz
+            dist/oh-my-cli-*.tar.gz.sha256
